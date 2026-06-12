@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проверь родинку за 1 минуту — тест ABCDE | Клиника Модерн</title>
+<meta name="description" content="Бесплатный тест-самопроверка родинки по правилу ABCDE, которым пользуются дерматологи. 5 вопросов — 1 минута.">
+<style>
+  :root{
+    --bg:#12141f; --card:#1b1e2e; --card2:#232740;
+    --pink:#f4a7bb; --pink-deep:#e2738f; --ink:#f4f5fa; --mut:#9aa1b9;
+    --ok:#5ecb8f; --warn:#f0c060; --alert:#ef7a8a; --line:#2e3352;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;}
+  .app{width:100%;max-width:480px;padding:20px 18px 40px;}
+  .logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px;}
+  .logo .dia{width:26px;height:26px;background:linear-gradient(135deg,#15161d 50%,var(--pink) 50%);transform:rotate(45deg);border-radius:4px;}
+  .logo span{font-weight:700;letter-spacing:.5px;font-size:15px;color:var(--mut);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+  h1{font-size:24px;line-height:1.25;margin-bottom:12px;}
+  h1 em{font-style:normal;color:var(--pink);}
+  p.lead{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:22px;}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;color:#1b1022;background:linear-gradient(135deg,var(--pink),var(--pink-deep));transition:transform .08s;}
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{background:transparent;color:var(--pink);border:1.5px solid var(--pink);margin-top:10px;font-weight:600;}
+  .disc{font-size:11.5px;color:#6b7190;text-align:center;margin-top:16px;line-height:1.45;}
+  .prog{display:flex;gap:6px;margin-bottom:18px;}
+  .prog i{flex:1;height:5px;border-radius:3px;background:var(--line);}
+  .prog i.on{background:var(--pink);}
+  .letter{font-size:46px;font-weight:800;color:var(--pink);line-height:1;margin-bottom:4px;}
+  .lname{font-size:13px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:14px;}
+  h2{font-size:20px;line-height:1.3;margin-bottom:16px;}
+  .pic{display:flex;justify-content:center;margin:6px 0 18px;}
+  .opt{display:block;width:100%;background:var(--card2);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:16px;text-align:left;cursor:pointer;margin-bottom:10px;transition:border-color .15s;}
+  .opt:active{border-color:var(--pink);}
+  .badge{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:38px;}
+  .r-ok .badge{background:rgba(94,203,143,.12);border:2px solid var(--ok);}
+  .r-warn .badge{background:rgba(240,192,96,.12);border:2px solid var(--warn);}
+  .r-alert .badge{background:rgba(239,122,138,.14);border:2px solid var(--alert);}
+  .rtitle{text-align:center;font-size:21px;margin-bottom:10px;}
+  .r-ok .rtitle{color:var(--ok);} .r-warn .rtitle{color:var(--warn);} .r-alert .rtitle{color:var(--alert);}
+  .rtext{color:var(--mut);font-size:15px;line-height:1.55;text-align:center;margin-bottom:20px;}
+  .cta{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+  details{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;}
+  summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--pink);}
+  details ul{margin:12px 0 4px 2px;list-style:none;}
+  details li{font-size:14px;color:var(--mut);line-height:1.5;margin-bottom:8px;}
+  details b{color:var(--ink);}
+  .hidden{display:none;}
+  .foot{text-align:center;margin-top:18px;font-size:12.5px;color:#6b7190;line-height:1.6;}
+  .foot a{color:var(--pink);text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="logo"><i class="dia"></i><span>КЛИНИКА МОДЕРН</span></div>
+
+  <!-- START -->
+  <div class="card" id="start">
+    <h1>Проверь свою родинку <em>за 1 минуту</em></h1>
+    <p class="lead">Тест по правилу <b style="color:var(--ink)">ABCDE</b> — методу самопроверки, которым пользуются дерматологи всего мира. 5 вопросов про одну родинку, которая тебя беспокоит.</p>
+    <button class="btn" onclick="go(0)">Начать тест</button>
+    <p class="disc">Тест — это самопроверка, а не диагностика. Он не заменяет осмотр врача.</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="quiz">
+    <div class="prog" id="prog"></div>
+    <div class="letter" id="qletter">A</div>
+    <div class="lname" id="qname">Асимметрия</div>
+    <h2 id="qtext"></h2>
+    <div class="pic" id="qpic"></div>
+    <div id="qopts"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card hidden" id="result">
+    <div class="badge" id="rbadge"></div>
+    <div class="rtitle" id="rtitle"></div>
+    <p class="rtext" id="rtext"></p>
+    <div class="cta">
+      <a class="btn" href="tel:+79375827999" onclick="track('click_call')">📞 Записаться: +7 937 582-79-99</a>
+      <a class="btn ghost" href="https://wa.me/79375827999?text=Здравствуйте!%20Прошёл%20тест%20про%20родинку,%20хочу%20записаться%20на%20осмотр" target="_blank" onclick="track('click_wa')">Написать в WhatsApp</a>
+      <a class="btn ghost" href="https://t.me/+79375827999" target="_blank" onclick="track('click_tg')">Написать в Telegram</a>
+      <a class="btn ghost hidden" id="maxBtn" href="#" target="_blank" onclick="track('click_max')">Написать в MAX</a>
+    </div>
+    <button class="btn ghost" onclick="share()">Поделиться тестом</button>
+    <details>
+      <summary>Запомни правило ABCDE</summary>
+      <ul>
+        <li><b>A — Асимметрия.</b> Одна половина родинки не похожа на другую.</li>
+        <li><b>B — Border (границы).</b> Край неровный, зубчатый, размытый.</li>
+        <li><b>C — Цвет.</b> Несколько оттенков в одном пятне: чёрный, коричневый, красный.</li>
+        <li><b>D — Диаметр.</b> Больше 6 мм — больше ластика на карандаше.</li>
+        <li><b>E — Эволюция.</b> Родинка растёт, темнеет, чешется, кровит.</li>
+      </ul>
+    </details>
+    <button class="btn ghost" onclick="restart()" style="margin-top:12px">Проверить другую родинку</button>
+    <p class="disc">Результат теста носит информационный характер и не является диагнозом. Точную оценку даёт только осмотр дерматолога (дерматоскопия).</p>
+  </div>
+
+  <p class="foot" style="margin-top:22px">Мы в соцсетях:&nbsp;
+    <a href="https://vk.com/modern_chelny" target="_blank" onclick="track('click_vk_group')">ВКонтакте</a> ·
+    <a href="https://t.me/klinikamodern" target="_blank" onclick="track('click_tg_channel')">Telegram</a> ·
+    <a href="https://max.ru/join/uipQls2LN3EermwPZ1EhQEk8nQRrIbqbR777Dn_fkW8" target="_blank" onclick="track('click_max_channel')">MAX</a>
+  </p>
+  <p class="foot">Клиника Модерн · Набережные Челны, 46/09 (б-р Кереселидзе 6/99)<br>
+  Пн–Пт 08:00–21:00, Сб 08:00–14:00 · <a href="http://modern-clinic.com">modern-clinic.com</a><br>
+  Имеются противопоказания, необходима консультация специалиста</p>
+</div>
+
+<script>
+/* ===== НАСТРОЙКИ ===== */
+const PUBLIC_URL = '';            // публичный адрес теста (для кнопки «Поделиться»; на хостинге не обязателен)
+const YM_ID = 0;                  // номер счётчика Яндекс.Метрики, если захочешь подключить
+// Ссылка на профиль клиники в MAX (кнопка «Написать в MAX»).
+// Как получить: MAX на телефоне клиники → аватар → значок QR рядом с именем → «Поделиться» → ссылка вида https://max.ru/u/...
+const MAX_PROFILE_URL = 'https://web.max.ru/100331394';
+
+if (YM_ID) {
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],
+  k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+  ym(YM_ID, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true});
+}
+
+/* Бесплатная статистика без аккаунтов: каждый шаг шлёт +1 в счётчик Abacus.
+   Смотреть цифры — на странице /stats.html */
+const NS = 'klinika-modern-rodinka';
+function hit(name){ try{ fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+name).catch(()=>{});}catch(e){} }
+function track(goal){ hit(goal); if (YM_ID && window.ym) ym(YM_ID, 'reachGoal', goal); }
+
+document.addEventListener('DOMContentLoaded', function(){
+  hit('page_view');
+  if (MAX_PROFILE_URL) { const b=document.getElementById('maxBtn'); b.href=MAX_PROFILE_URL; b.classList.remove('hidden'); }
+});
+
+const svg = {
+  a: '<svg width="150" height="100" viewBox="0 0 150 100"><line x1="75" y1="6" x2="75" y2="94" stroke="#9aa1b9" stroke-dasharray="5 5" stroke-width="1.5"/><path d="M75 28 C58 25 44 38 47 54 C50 70 64 76 75 72 Z" fill="#6b4633"/><path d="M75 28 C88 22 104 30 106 46 C108 64 92 78 75 72 Z" fill="#3c2a1e"/></svg>',
+  b: '<svg width="150" height="100" viewBox="0 0 150 100"><path d="M75 22 C90 14 110 26 108 42 C118 48 112 64 102 66 C104 80 84 88 74 80 C60 90 42 78 46 66 C32 62 34 44 46 40 C40 26 60 16 75 22 Z" fill="#3c2a1e" opacity=".9"/><circle cx="75" cy="52" r="3" fill="#f4a7bb"/></svg>',
+  c: '<svg width="150" height="100" viewBox="0 0 150 100"><circle cx="75" cy="50" r="34" fill="#6b4633"/><path d="M75 16 A34 34 0 0 1 106 62 L75 50 Z" fill="#26180f"/><path d="M52 76 A34 34 0 0 1 44 38 L75 50 Z" fill="#c25b6e"/></svg>',
+  d: '<svg width="150" height="100" viewBox="0 0 150 100"><circle cx="60" cy="55" r="26" fill="#3c2a1e"/><rect x="98" y="20" width="16" height="50" rx="3" fill="#e8b84b"/><rect x="98" y="64" width="16" height="12" rx="3" fill="#e2738f"/><text x="106" y="14" font-size="9" fill="#9aa1b9" text-anchor="middle">ластик</text></svg>',
+  e: '<svg width="150" height="100" viewBox="0 0 150 100"><circle cx="30" cy="55" r="7" fill="#6b4633"/><circle cx="66" cy="53" r="12" fill="#553523"/><circle cx="112" cy="50" r="20" fill="#2c1d12"/><path d="M28 30 L36 22 M66 28 L74 20 M108 24 L118 14" stroke="#9aa1b9" stroke-width="1.5"/><text x="75" y="92" font-size="9" fill="#9aa1b9" text-anchor="middle">месяц за месяцем</text></svg>'
+};
+const Q = [
+  {l:'A', n:'Асимметрия', t:'Если мысленно сложить родинку пополам — половинки совпадут?', pic:svg.a,
+   o:[{t:'Да, примерно одинаковые', v:0},{t:'Нет, половинки разные', v:2},{t:'Не уверен(а)', v:1}]},
+  {l:'B', n:'Границы', t:'Какой у родинки край?', pic:svg.b,
+   o:[{t:'Ровный и чёткий', v:0},{t:'Рваный, размытый, зубчатый', v:2},{t:'Не уверен(а)', v:1}]},
+  {l:'C', n:'Цвет', t:'Сколько в ней цветов?', pic:svg.c,
+   o:[{t:'Один ровный оттенок', v:0},{t:'Несколько оттенков или очень тёмная', v:2},{t:'Не уверен(а)', v:1}]},
+  {l:'D', n:'Диаметр', t:'Она больше 6 мм — больше ластика на карандаше?', pic:svg.d,
+   o:[{t:'Меньше ластика', v:0},{t:'Больше ластика', v:2},{t:'Не уверен(а)', v:1}]},
+  {l:'E', n:'Эволюция', t:'Менялась ли она за последние месяцы: росла, темнела, чесалась, кровила?', pic:svg.e,
+   o:[{t:'Нет, всегда одинаковая', v:0},{t:'Да, менялась', v:2, evo:true},{t:'Не уверен(а)', v:1}]}
+];
+let step=0, alarms=0, unsure=0, evoYes=false;
+
+function go(i){
+  if(i===0) track('test_start');
+  step=i;
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  const q=Q[i];
+  document.getElementById('qletter').textContent=q.l;
+  document.getElementById('qname').textContent=q.n;
+  document.getElementById('qtext').textContent=q.t;
+  document.getElementById('qpic').innerHTML=q.pic;
+  document.getElementById('prog').innerHTML=Q.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('');
+  const box=document.getElementById('qopts'); box.innerHTML='';
+  q.o.forEach(function(opt){
+    const b=document.createElement('button'); b.className='opt'; b.textContent=opt.t;
+    b.onclick=function(){ if(opt.v===2){alarms++; if(opt.evo)evoYes=true;} if(opt.v===1)unsure++;
+      (step+1<Q.length)?go(step+1):finish(); };
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  r.classList.remove('r-ok','r-warn','r-alert');
+  let cls,icon,title,text;
+  if(evoYes || alarms>=2){
+    cls='r-alert'; icon='❗';
+    title='Покажите родинку врачу в ближайшие дни';
+    text='Тест отметил '+(evoYes?'изменения родинки':'несколько признаков')+', которые дерматологи проверяют в первую очередь. Это не диагноз — большинство таких родинок оказываются безобидными. Но именно такие случаи стоит показывать врачу не откладывая: осмотр с дерматоскопом занимает минуты.';
+  } else if(alarms===1 || unsure>0){
+    cls='r-warn'; icon='👀';
+    title='Есть повод показаться дерматологу';
+    text='Без паники: явных множественных признаков нет, но есть то, что лучше проверить глазами специалиста. Дерматоскопия — быстрый и безболезненный осмотр, который снимет все вопросы.';
+  } else {
+    cls='r-ok'; icon='✓';
+    title='Признаков риска не видно';
+    text='По вашим ответам родинка не показывает признаков ABCDE. Продолжайте наблюдать: самоосмотр раз в 3 месяца, SPF 30+ на открытом солнце. Профилактический осмотр дерматолога раз в год — лучшая привычка для кожи.';
+  }
+  r.classList.add(cls);
+  track('test_finish'); track('result_'+(cls==='r-ok'?'ok':cls==='r-warn'?'warn':'alert'));
+  document.getElementById('rbadge').textContent=icon;
+  document.getElementById('rtitle').textContent=title;
+  document.getElementById('rtext').textContent=text;
+  window.scrollTo({top:0});
+}
+
+function restart(){ step=0;alarms=0;unsure=0;evoYes=false;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden'); window.scrollTo({top:0}); }
+
+function share(){
+  track('share');
+  const url = PUBLIC_URL || (location.protocol.indexOf('http')===0 ? location.href : '');
+  if(!url){ alert('Тест ещё не опубликован в интернете. После публикации впиши адрес в PUBLIC_URL вверху кода.'); return; }
+  const data={title:'Проверь родинку за 1 минуту', text:'Тест по правилу ABCDE от Клиники Модерн', url:url};
+  if(navigator.share){ navigator.share(data).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){alert('Ссылка скопирована!');}); }
+  else{ prompt('Скопируй ссылку:', url); }
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Статистика теста «Проверь родинку»</title>
+<style>
+  :root{--bg:#12141f;--card:#1b1e2e;--pink:#f4a7bb;--ink:#f4f5fa;--mut:#9aa1b9;--line:#2e3352;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;min-height:100vh;}
+  .app{width:100%;max-width:560px;padding:24px 18px 50px;}
+  h1{font-size:22px;margin-bottom:4px;}
+  p.sub{color:var(--mut);font-size:13.5px;margin-bottom:20px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;}
+  .tile b{display:block;font-size:26px;color:var(--pink);}
+  .tile span{font-size:12.5px;color:var(--mut);}
+  h2{font-size:15px;color:var(--mut);margin:18px 0 8px;}
+  button{width:100%;padding:14px;border:none;border-radius:12px;background:var(--pink);color:#1b1022;font-weight:700;font-size:16px;cursor:pointer;margin-top:10px;}
+  .upd{font-size:12px;color:var(--mut);text-align:center;margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Статистика теста «Проверь родинку»</h1>
+  <p class="sub">Цифры за всё время. Обновляются при каждом открытии страницы.</p>
+
+  <h2>Воронка</h2>
+  <div class="grid">
+    <div class="tile"><b id="page_view">…</b><span>Открыли страницу</span></div>
+    <div class="tile"><b id="test_start">…</b><span>Начали тест</span></div>
+    <div class="tile"><b id="test_finish">…</b><span>Прошли до конца</span></div>
+    <div class="tile"><b id="share">…</b><span>Поделились</span></div>
+  </div>
+
+  <h2>Результаты</h2>
+  <div class="grid">
+    <div class="tile"><b id="result_ok">…</b><span>«Признаков не видно»</span></div>
+    <div class="tile"><b id="result_warn">…</b><span>«Повод показаться»</span></div>
+    <div class="tile"><b id="result_alert">…</b><span>«К врачу в ближайшие дни»</span></div>
+  </div>
+
+  <h2>Клики «записаться»</h2>
+  <div class="grid">
+    <div class="tile"><b id="click_call">…</b><span>Позвонить</span></div>
+    <div class="tile"><b id="click_wa">…</b><span>WhatsApp</span></div>
+    <div class="tile"><b id="click_tg">…</b><span>Telegram</span></div>
+    <div class="tile"><b id="click_max">…</b><span>MAX</span></div>
+  </div>
+
+  <h2>Переходы в соцсети</h2>
+  <div class="grid">
+    <div class="tile"><b id="click_vk_group">…</b><span>Группа ВК</span></div>
+    <div class="tile"><b id="click_tg_channel">…</b><span>Канал Telegram</span></div>
+    <div class="tile"><b id="click_max_channel">…</b><span>Канал MAX</span></div>
+  </div>
+
+  <button onclick="load()">Обновить</button>
+  <p class="upd" id="upd"></p>
+</div>
+<script>
+const NS='klinika-modern-rodinka';
+const KEYS=['page_view','test_start','test_finish','share','result_ok','result_warn','result_alert',
+            'click_call','click_wa','click_tg','click_max','click_vk_group','click_tg_channel','click_max_channel'];
+async function load(){
+  for(const k of KEYS){
+    try{
+      const r=await fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+k);
+      if(r.status===404){ document.getElementById(k).textContent=0; continue; }
+      const j=await r.json();
+      document.getElementById(k).textContent=(j&&typeof j.value==='number')?j.value:0;
+    }catch(e){ document.getElementById(k).textContent='—'; }
+  }
+  document.getElementById('upd').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');
+}
+load();
+</script>
+</body>
+</html>
